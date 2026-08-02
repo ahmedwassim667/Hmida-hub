@@ -1,0 +1,314 @@
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local StarterGui = game:GetService("StarterGui")
+
+-- Create main GUI
+local playerGui = Players.LocalPlayer:FindFirstChild("PlayerGui") or Players.LocalPlayer:WaitForChild("PlayerGui")
+local hubGui = Instance.new("ScreenGui")
+hubGui.Name = "HMIDA-HUB"
+hubGui.Parent = playerGui
+
+-- Create frame structure
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0.5, 0, 0.7, 0)
+mainFrame.Position = UDim2.new(0.25, 0, 0.15, 0)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+mainFrame.BorderSizePixel = 0
+mainFrame.ClipsDescendants = true
+mainFrame.Parent = hubGui
+
+-- Tab buttons
+local tabs = {}
+local currentTab = 1
+
+for i = 1, 5 do
+    local button = Instance.new("TextButton")
+    button.Text = {"Home", "Controller", "Settings", "Players", "Hammer"}[i]
+    button.Size = UDim2.new(0.2, 0, 0.1, 0)
+    button.Position = UDim2.new((i-1)*0.2, 0, 0, 0)
+    button.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.Font = Enum.Font.SourceSansBold
+    button.TextSize = 16
+    button.Parent = mainFrame
+    
+    tabs[i] = button
+end
+
+-- Create tab content containers
+local tabContents = {}
+
+for i = 1, 5 do
+    local container = Instance.new("Frame")
+    container.Visible = false
+    container.Size = UDim2.new(1, 0, 0.8, 0)
+    container.Position = UDim2.new(0, 0, 0.1, 0)
+    container.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    container.BorderSizePixel = 0
+    container.Parent = mainFrame
+    tabContents[i] = container
+end
+
+-- Home Tab - Player Stats
+local homeContent = tabContents[1]
+
+-- FPS Display
+local fpsLabel = Instance.new("TextLabel")
+fpsLabel.Text = "FPS: 60"
+fpsLabel.Size = UDim2.new(0.9, 0, 0.1, 0)
+fpsLabel.Position = UDim2.new(0.05, 0, 0.1, 0)
+fpsLabel.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+fpsLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+fpsLabel.Font = Enum.Font.SourceSansBold
+fpsLabel.TextSize = 16
+fpsLabel.Parent = homeContent
+
+-- Ping Display
+local pingLabel = Instance.new("TextLabel")
+pingLabel.Text = "Ping: 50ms"
+pingLabel.Size = UDim2.new(0.9, 0, 0.1, 0)
+pingLabel.Position = UDim2.new(0.05, 0, 0.25, 0)
+pingLabel.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+pingLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+pingLabel.Font = Enum.Font.SourceSansBold
+pingLabel.TextSize = 16
+pingLabel.Parent = homeContent
+
+-- Timeline
+local timelineLabel = Instance.new("TextLabel")
+timelineLabel.Text = "Timeline: Normal"
+timelineLabel.Size = UDim2.new(0.9, 0, 0.1, 0)
+timelineLabel.Position = UDim2.new(0.05, 0, 0.4, 0)
+timelineLabel.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+timelineLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+timelineLabel.Font = Enum.Font.SourceSansBold
+timelineLabel.TextSize = 16
+timelineLabel.Parent = homeContent
+
+-- Device Info
+local deviceLabel = Instance.new("TextLabel")
+deviceLabel.Text = "Device: Desktop"
+deviceLabel.Size = UDim2.new(0.9, 0, 0.1, 0)
+deviceLabel.Position = UDim2.new(0.05, 0, 0.55, 0)
+deviceLabel.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+deviceLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+deviceLabel.Font = Enum.Font.SourceSansBold
+deviceLabel.TextSize = 16
+deviceLabel.Parent = homeContent
+
+-- Executor Info
+local executorLabel = Instance.new("TextLabel")
+executorLabel.Text = "Executor: Unknown"
+executorLabel.Size = UDim2.new(0.9, 0, 0.1, 0)
+executorLabel.Position = UDim2.new(0.05, 0, 0.7, 0)
+executorLabel.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+executorLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+executorLabel.Font = Enum.Font.SourceSansBold
+executorLabel.TextSize = 16
+executorLabel.Parent = homeContent
+
+-- Controller Tab - Features
+local controllerContent = tabContents[2]
+
+-- Aimbot Toggle
+local aimbotToggle = Instance.new("TextButton")
+aimbotToggle.Text = "Aimbot: OFF"
+aimbotToggle.Size = UDim2.new(0.9, 0, 0.1, 0)
+aimbotToggle.Position = UDim2.new(0.05, 0, 0.1, 0)
+aimbotToggle.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+aimbotToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+aimbotToggle.Font = Enum.Font.SourceSansBold
+aimbotToggle.TextSize = 16
+aimbotToggle.Parent = controllerContent
+
+-- Team Check
+local teamCheckButton = Instance.new("TextButton")
+teamCheckButton.Text = "Team Check"
+teamCheckButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+teamCheckButton.Position = UDim2.new(0.05, 0, 0.25, 0)
+teamCheckButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+teamCheckButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+teamCheckButton.Font = Enum.Font.SourceSansBold
+teamCheckButton.TextSize = 16
+teamCheckButton.Parent = controllerContent
+
+-- Show Murder Button
+local showMurderButton = Instance.new("TextButton")
+showMurderButton.Text = "Show Murder"
+showMurderButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+showMurderButton.Position = UDim2.new(0.05, 0, 0.4, 0)
+showMurderButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+showMurderButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+showMurderButton.Font = Enum.Font.SourceSansBold
+showMurderButton.TextSize = 16
+showMurderButton.Parent = controllerContent
+
+-- Show Sheriff Button
+local showSheriffButton = Instance.new("TextButton")
+showSheriffButton.Text = "Show Sheriff"
+showSheriffButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+showSheriffButton.Position = UDim2.new(0.05, 0, 0.55, 0)
+showSheriffButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+showSheriffButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+showSheriffButton.Font = Enum.Font.SourceSansBold
+showSheriffButton.TextSize = 16
+showSheriffButton.Parent = controllerContent
+
+-- Kill Sheriff Button
+local killSheriffButton = Instance.new("TextButton")
+killSheriffButton.Text = "Kill Sheriff"
+killSheriffButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+killSheriffButton.Position = UDim2.new(0.05, 0, 0.7, 0)
+killSheriffButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+killSheriffButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+killSheriffButton.Font = Enum.Font.SourceSansBold
+killSheriffButton.TextSize = 16
+killSheriffButton.Parent = controllerContent
+
+-- Grab Gun Button
+local grabGunButton = Instance.new("TextButton")
+grabGunButton.Text = "Grab Gun"
+grabGunButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+grabGunButton.Position = UDim2.new(0.05, 0, 0.85, 0)
+grabGunButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+grabGunButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+grabGunButton.Font = Enum.Font.SourceSansBold
+grabGunButton.TextSize = 16
+grabGunButton.Parent = controllerContent
+
+-- Fling All Button
+local flingAllButton = Instance.new("TextButton")
+flingAllButton.Text = "Fling All"
+flingAllButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+flingAllButton.Position = UDim2.new(0.05, 0, 1.0, 0)
+flingAllButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+flingAllButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+flingAllButton.Font = Enum.Font.SourceSansBold
+flingAllButton.TextSize = 16
+flingAllButton.Parent = controllerContent
+
+-- Coin Farm Button
+local coinFarmButton = Instance.new("TextButton")
+coinFarmButton.Text = "Coin Farm"
+coinFarmButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+coinFarmButton.Position = UDim2.new(0.05, 0, 1.15, 0)
+coinFarmButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+coinFarmButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+coinFarmButton.Font = Enum.Font.SourceSansBold
+coinFarmButton.TextSize = 16
+coinFarmButton.Parent = controllerContent
+
+-- Auto Open Summer Crate
+local autoOpenCrateButton = Instance.new("TextButton")
+autoOpenCrateButton.Text = "Auto Open Summer Crate"
+autoOpenCrateButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+autoOpenCrateButton.Position = UDim2.new(0.05, 0, 1.3, 0)
+autoOpenCrateButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+autoOpenCrateButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+autoOpenCrateButton.Font = Enum.Font.SourceSansBold
+autoOpenCrateButton.TextSize = 16
+autoOpenCrateButton.Parent = controllerContent
+
+-- Settings Tab
+local settingsContent = tabContents[3]
+
+-- Speed Bar
+local speedLabel = Instance.new("TextLabel")
+speedLabel.Text = "Speed: 1x"
+speedLabel.Size = UDim2.new(0.9, 0, 0.1, 0)
+speedLabel.Position = UDim2.new(0.05, 0, 0.1, 0)
+speedLabel.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+speedLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+speedLabel.Font = Enum.Font.SourceSansBold
+speedLabel.TextSize = 16
+speedLabel.Parent = settingsContent
+
+local speedSlider = Instance.new("Slider")
+speedSlider.Size = UDim2.new(0.8, 0, 0.1, 0)
+speedSlider.Position = UDim2.new(0.1, 0, 0.25, 0)
+speedSlider.BackgroundTransparency = 1
+speedSlider.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+speedSlider.TextColor3 = Color3.fromRGB(255, 255, 255)
+speedSlider.TextSize = 16
+speedSlider.Parent = settingsContent
+
+-- Jump Power Bar
+local jumpLabel = Instance.new("TextLabel")
+jumpLabel.Text = "Jump Power: 1x"
+jumpLabel.Size = UDim2.new(0.9, 0, 0.1, 0)
+jumpLabel.Position = UDim2.new(0.05, 0, 0.4, 0)
+jumpLabel.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+jumpLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+jumpLabel.Font = Enum.Font.SourceSansBold
+jumpLabel.TextSize = 16
+jumpLabel.Parent = settingsContent
+
+local jumpSlider = Instance.new("Slider")
+jumpSlider.Size = UDim2.new(0.8, 0, 0.1, 0)
+jumpSlider.Position = UDim2.new(0.1, 0, 0.55, 0)
+jumpSlider.BackgroundTransparency = 1
+jumpSlider.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+jumpSlider.TextColor3 = Color3.fromRGB(255, 255, 255)
+jumpSlider.TextSize = 16
+jumpSlider.Parent = settingsContent
+
+-- UI Color Changer
+local uiColors = {"Dark Blue", "Dark Green", "Dark Red", "Dark Purple"}
+local colorIndex = 1
+
+local colorButton = Instance.new("TextButton")
+colorButton.Text = "Change UI Color"
+colorButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+colorButton.Position = UDim2.new(0.05, 0, 0.7, 0)
+colorButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+colorButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+colorButton.Font = Enum.Font.SourceSansBold
+colorButton.TextSize = 16
+colorButton.Parent = settingsContent
+
+-- Remove Lag Button
+local removeLagButton = Instance.new("TextButton")
+removeLagButton.Text = "Remove Lag"
+removeLagButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+removeLagButton.Position = UDim2.new(0.05, 0, 0.85, 0)
+removeLagButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+removeLagButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+removeLagButton.Font = Enum.Font.SourceSansBold
+removeLagButton.TextSize = 16
+removeLagButton.Parent = settingsContent
+
+-- Boost FPS Button
+local boostFpsButton = Instance.new("TextButton")
+boostFpsButton.Text = "Boost FPS"
+boostFpsButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+boostFpsButton.Position = UDim2.new(0.05, 0, 1.0, 0)
+boostFpsButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+boostFpsButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+boostFpsButton.Font = Enum.Font.SourceSansBold
+boostFpsButton.TextSize = 16
+boostFpsButton.Parent = settingsContent
+
+-- Players Tab
+local playersContent = tabContents[4]
+
+-- Player List
+local playerList = Instance.new("ScrollingFrame")
+playerList.Size = UDim2.new(0.9, 0, 0.8, 0)
+playerList.Position = UDim2.new(0.05, 0, 0.1, 0)
+playerList.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+playerList.BorderSizePixel = 0
+playerList.ScrollBarImageColor3 = Color3.fromRGB(255, 255, 255)
+playerList.Parent = playersContent
+
+-- Refresh Button
+local refreshButton = Instance.new("TextButton")
+refreshButton.Text = "Refresh Players"
+refreshButton.Size = UDim2.new(0.9, 0, 0.1, 0)
+refreshButton.Position = UDim2.new(0.05, 0, 0.9, 0)
+refreshButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+refreshButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+refreshButton.Font = Enum.Font.SourceSansBold
+refresh
